@@ -1,0 +1,648 @@
+﻿<!doctype html>
+<!--
+  独立维护页：清空当前浏览器里的日迹数据。
+  不加载、不引用项目 CSS/JS；index.html 不链接本页。
+  用法：关闭所有日迹页面 → 双击本文件 → 勾选确认 → 清空。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>清除日迹数据</title>
+    <style>
+      :root {
+        --bg: #eef1f5;
+        --surface: #ffffff;
+        --surface-soft: #f7f8fa;
+        --ink: #1f2933;
+        --ink-2: #52606d;
+        --ink-3: #7b8794;
+        --line: #d9e0e7;
+        --line-strong: #c3ccd6;
+        --accent: #3c6e9f;
+        --accent-soft: #e8f0f8;
+        --danger: #b4453f;
+        --danger-soft: #fbeeed;
+        --warn: #8a5a12;
+        --warn-soft: #fdf6e7;
+        --good: #2f6b4f;
+        --good-soft: #edf7f1;
+        --radius: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(760px 420px at 12% 0%, rgba(60, 110, 159, 0.1), transparent 70%),
+          radial-gradient(680px 420px at 96% 92%, rgba(180, 69, 63, 0.07), transparent 72%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .card {
+        width: min(760px, 100%);
+        padding: 30px 32px 26px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 24px 70px rgba(31, 41, 51, 0.12);
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.25;
+        letter-spacing: 0.01em;
+      }
+
+      .lead {
+        margin: 10px 0 0;
+        color: var(--ink-2);
+        font-size: 14px;
+      }
+
+      code {
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: var(--surface-soft);
+        color: var(--ink);
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        font-size: 13px;
+      }
+
+      .notice {
+        margin: 20px 0 0;
+        padding: 13px 15px 13px 17px;
+        border-left: 3px solid var(--danger);
+        border-radius: 0 10px 10px 0;
+        background: var(--danger-soft);
+        color: #6d2b27;
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--danger);
+      }
+
+      .panel {
+        margin-top: 20px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface-soft);
+      }
+
+      .panel__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+
+      .link-button {
+        padding: 3px 0;
+        border: 0;
+        background: none;
+        color: var(--accent);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .link-button:hover {
+        text-decoration: underline;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stat {
+        min-height: 64px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface);
+      }
+
+      .stat__label {
+        display: block;
+        color: var(--ink-3);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .stat__value {
+        display: block;
+        margin-top: 3px;
+        color: var(--ink);
+        font-family: "KaiTi", "楷体", "STKaiti", serif;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .stat--legacy .stat__value {
+        color: var(--warn);
+      }
+
+      .muted {
+        margin: 10px 0 0;
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+
+      details {
+        margin-top: 12px;
+        border-top: 1px dashed var(--line);
+        padding-top: 10px;
+      }
+
+      summary {
+        color: var(--ink-2);
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      summary:hover {
+        color: var(--ink);
+      }
+
+      .key-list {
+        max-height: 150px;
+        margin: 8px 0 0;
+        padding: 0;
+        overflow: auto;
+        list-style: none;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--surface);
+      }
+
+      .key-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink-2);
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        font-size: 12px;
+      }
+
+      .key-list li:last-child {
+        border-bottom: 0;
+      }
+
+      .key-list li span:last-child {
+        flex: none;
+        color: var(--ink-3);
+      }
+
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin-top: 18px;
+        color: var(--ink-2);
+        font-size: 13px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .check input {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin: 3px 0 0;
+        accent-color: var(--danger);
+        cursor: pointer;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .danger-button {
+        min-height: 42px;
+        padding: 0 22px;
+        border: 1px solid var(--danger);
+        border-radius: 10px;
+        background: var(--danger);
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 180ms ease,
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .danger-button:hover:not(:disabled) {
+        background: #a13a35;
+        box-shadow: 0 8px 20px rgba(180, 69, 63, 0.22);
+      }
+
+      .danger-button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .danger-button:disabled {
+        border-color: var(--line-strong);
+        background: #e4e8ed;
+        color: var(--ink-3);
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .status {
+        min-height: 22px;
+        margin: 14px 0 0;
+        color: var(--ink-2);
+        font-size: 13px;
+      }
+
+      .status.is-good {
+        color: var(--good);
+      }
+
+      .status.is-bad {
+        color: var(--danger);
+      }
+
+      .foot {
+        margin: 16px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+
+      @media (max-width: 620px) {
+        body {
+          padding: 16px 10px;
+          align-items: flex-start;
+        }
+
+        .card {
+          padding: 22px 18px 20px;
+          border-radius: 17px;
+        }
+
+        h1 {
+          font-size: 23px;
+        }
+
+        .summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .meta {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="card">
+      <div class="meta">
+        <span class="badge">独立维护脚本</span>
+        <span>日迹 1.0.0 · 不加载应用 CSS / JS</span>
+      </div>
+
+      <h1>清除日迹数据</h1>
+      <p class="lead">
+        清空当前浏览器里属于日迹的本地数据：任务明细、产品明细、工作日志、旧版本日志、标签、快捷方式和本地设置。
+      </p>
+
+      <div class="notice">
+        <strong>清空前请先关闭所有已打开的日迹页面。</strong>
+        旧标签页内存里还保留着任务；清空后如果继续操作旧页面，可能把旧数据重新写回来。本页只清除
+        <code>localStorage</code> 中的日迹键，不删除项目文件、工作簿或备份。
+      </div>
+
+      <section class="panel" aria-labelledby="data-title">
+        <div class="panel__head">
+          <h2 id="data-title">当前浏览器中的数据</h2>
+          <button type="button" class="link-button" id="rescan">重新扫描</button>
+        </div>
+
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <p class="muted" id="parse-note"></p>
+
+        <details id="keys-box">
+          <summary>将删除的 localStorage 键 <span id="key-count"></span></summary>
+          <ul class="key-list" id="key-list"></ul>
+        </details>
+      </section>
+
+      <label class="check">
+        <input type="checkbox" id="confirm" />
+        <span>我确认要清空当前浏览器中的日迹数据。此操作不可撤销，需要保留时请先在应用里导出。</span>
+      </label>
+
+      <div class="actions">
+        <button type="button" class="danger-button" id="clear" disabled>清空日迹数据</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <p class="foot">
+        只影响当前浏览器、当前用户配置。关闭本页后，再打开 <code>index.html</code>，应用会从空数据重新开始。
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var STATE_KEY = 'daylog.state.v1';
+        var DAYLOG_KEY = /^daylog(?:[.\-_]|$)/i;
+        var KNOWN_KEYS = ['daylog', 'daylog.state', 'daylog.state.v1', 'daylog.theme', 'daylog.openPathHint'];
+        var currentKeys = [];
+        var storageError = '';
+
+        var summaryEl = document.getElementById('summary');
+        var parseNoteEl = document.getElementById('parse-note');
+        var keysBoxEl = document.getElementById('keys-box');
+        var keyCountEl = document.getElementById('key-count');
+        var keyListEl = document.getElementById('key-list');
+        var confirmEl = document.getElementById('confirm');
+        var clearEl = document.getElementById('clear');
+        var rescanEl = document.getElementById('rescan');
+        var statusEl = document.getElementById('status');
+
+        function formatNumber(value) {
+          var number = Number(value) || 0;
+          try {
+            return number.toLocaleString('zh-CN');
+          } catch (error) {
+            return String(number);
+          }
+        }
+
+        function setStatus(message, tone) {
+          statusEl.textContent = message || '';
+          statusEl.className = 'status' + (tone ? ' is-' + tone : '');
+        }
+
+        function isDayLogKey(key) {
+          return DAYLOG_KEY.test(key);
+        }
+
+        function listDayLogKeys() {
+          var keys = [];
+          storageError = '';
+          try {
+            var storage = window.localStorage;
+            for (var i = 0; i < storage.length; i += 1) {
+              var key = storage.key(i);
+              if (key && isDayLogKey(key) && keys.indexOf(key) === -1) {
+                keys.push(key);
+              }
+            }
+            KNOWN_KEYS.forEach(function (key) {
+              if (keys.indexOf(key) === -1) {
+                try {
+                  if (storage.getItem(key) !== null) keys.push(key);
+                } catch (error) {
+                  /* 单个键读取失败时继续扫描其他键。 */
+                }
+              }
+            });
+          } catch (error) {
+            storageError = '当前浏览器不允许访问 localStorage：' + (error.message || error);
+          }
+          return keys.sort();
+        }
+
+        function readState() {
+          var raw = null;
+          try {
+            raw = window.localStorage.getItem(STATE_KEY);
+          } catch (error) {
+            storageError = '当前浏览器不允许访问 localStorage：' + (error.message || error);
+            return { state: null, error: '无法读取 localStorage。' };
+          }
+          if (!raw) return { state: null, error: '' };
+          try {
+            return { state: JSON.parse(raw), error: '' };
+          } catch (error) {
+            return {
+              state: null,
+              error: 'daylog.state.v1 不是有效 JSON，无法读取数量，但仍会整键删除。'
+            };
+          }
+        }
+
+        function arrayLength(value) {
+          return Array.isArray(value) ? value.length : 0;
+        }
+
+        function countLegacyLogs(tasks) {
+          var count = 0;
+          if (!Array.isArray(tasks)) return count;
+          tasks.forEach(function (task) {
+            if (task && Array.isArray(task.logs)) count += task.logs.length;
+          });
+          return count;
+        }
+
+        function stat(label, value, extraClass) {
+          var box = document.createElement('div');
+          box.className = 'stat' + (extraClass ? ' ' + extraClass : '');
+          var labelEl = document.createElement('span');
+          labelEl.className = 'stat__label';
+          labelEl.textContent = label;
+          var valueEl = document.createElement('span');
+          valueEl.className = 'stat__value';
+          valueEl.textContent = formatNumber(value);
+          box.appendChild(labelEl);
+          box.appendChild(valueEl);
+          return box;
+        }
+
+        function render() {
+          currentKeys = listDayLogKeys();
+          var parsed = readState();
+          var state = parsed.state || {};
+          var tasks = state.tasks;
+          var products = state.products;
+          var worklogs = state.worklogs;
+          var tags = state.tags;
+          var shortcuts = state.shortcuts;
+          var legacyLogs = countLegacyLogs(tasks);
+
+          summaryEl.innerHTML = '';
+          summaryEl.appendChild(stat('任务明细', arrayLength(tasks)));
+          summaryEl.appendChild(stat('产品明细', arrayLength(products)));
+          summaryEl.appendChild(stat('工作日志', arrayLength(worklogs)));
+          summaryEl.appendChild(stat('旧版本日志', legacyLogs, 'stat--legacy'));
+          summaryEl.appendChild(stat('标签', arrayLength(tags)));
+          summaryEl.appendChild(stat('快捷方式', arrayLength(shortcuts)));
+
+          parseNoteEl.textContent = storageError || parsed.error || '';
+
+          keyListEl.innerHTML = '';
+          currentKeys.forEach(function (key) {
+            var item = document.createElement('li');
+            var name = document.createElement('span');
+            name.textContent = key;
+            var size = document.createElement('span');
+            var length = 0;
+            try {
+              length = (window.localStorage.getItem(key) || '').length;
+            } catch (error) {
+              length = 0;
+            }
+            size.textContent = length ? formatNumber(length) + ' 字符' : '空';
+            item.appendChild(name);
+            item.appendChild(size);
+            keyListEl.appendChild(item);
+          });
+
+          keysBoxEl.hidden = currentKeys.length === 0;
+          keyCountEl.textContent = currentKeys.length
+            ? '（' + currentKeys.length + ' 个）'
+            : '（0 个）';
+
+          confirmEl.checked = false;
+          clearEl.disabled = true;
+
+          if (storageError) {
+            setStatus(storageError, 'bad');
+          } else if (!currentKeys.length) {
+            setStatus('没有找到属于日迹的本地数据，无需清理。', 'good');
+          } else {
+            setStatus('检查无误后勾选确认，再点“清空日迹数据”。');
+          }
+        }
+
+        function removeKey(key) {
+          try {
+            if (window.localStorage.getItem(key) === null) return false;
+            window.localStorage.removeItem(key);
+            return true;
+          } catch (error) {
+            return false;
+          }
+        }
+
+        confirmEl.addEventListener('change', function () {
+          clearEl.disabled = !confirmEl.checked || currentKeys.length === 0;
+        });
+
+        rescanEl.addEventListener('click', function () {
+          render();
+          setStatus('已重新扫描。');
+        });
+
+        clearEl.addEventListener('click', function () {
+          if (!confirmEl.checked) return;
+          if (!currentKeys.length) {
+            setStatus('没有找到属于日迹的本地数据。', 'good');
+            return;
+          }
+
+          var confirmed = window.confirm(
+            '将删除 ' +
+              currentKeys.length +
+              ' 个 localStorage 键，清空任务、产品、工作日志和旧版本日志。此操作不可恢复，继续吗？'
+          );
+          if (!confirmed) {
+            setStatus('已取消，没有删除任何数据。');
+            return;
+          }
+
+          var removed = 0;
+          var failed = [];
+          currentKeys.forEach(function (key) {
+            if (removeKey(key)) removed += 1;
+            else failed.push(key);
+          });
+
+          /* 防止扫描时遗漏旧版本键：已知键再尝试一次。 */
+          KNOWN_KEYS.forEach(function (key) {
+            if (currentKeys.indexOf(key) !== -1) return;
+            if (removeKey(key)) removed += 1;
+          });
+
+          render();
+
+          if (failed.length) {
+            setStatus('已删除 ' + removed + ' 个键，但有 ' + failed.length + ' 个键删除失败：' + failed.join('、'), 'bad');
+          } else {
+            setStatus('已清除 ' + removed + ' 个日迹数据键。关闭本页，再打开 index.html 即可从空数据开始。', 'good');
+          }
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

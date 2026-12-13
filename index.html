@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mist">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="日迹：一个不联网、双击即开的个人日任务与工时看板。"
+    />
+    <title>日迹 · 个人工作日志</title>
+
+    <script src="assets/js/core/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/00-tokens.css" />
+    <link rel="stylesheet" href="assets/css/01-theme.css" />
+    <link rel="stylesheet" href="assets/css/02-base.css" />
+    <link rel="stylesheet" href="assets/css/03-layout.css" />
+    <link rel="stylesheet" href="assets/css/04-components.css" />
+    <link rel="stylesheet" href="assets/css/05-views.css" />
+    <link rel="stylesheet" href="assets/css/06-motion.css" />
+    <link rel="stylesheet" href="assets/css/07-feedback.css" />
+  </head>
+
+  <body>
+    <div class="sync-line" id="sync-line" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="rail" aria-label="主导航">
+        <button
+          type="button"
+          class="rail__brand rail__brand--button"
+          data-open-settings
+          data-icon="settings"
+          aria-label="设置"
+          aria-haspopup="dialog"
+          title="设置"
+        ></button>
+        <nav class="rail__nav">
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="today"
+            data-icon="sun"
+            aria-label="今天"
+            title="今天"
+            aria-current="page"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="products"
+            data-icon="box"
+            aria-label="产品"
+            title="产品"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="tags"
+            data-icon="tag"
+            aria-label="标签"
+            title="标签"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="stats"
+            data-icon="chart"
+            aria-label="统计"
+            title="统计"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="logs"
+            data-icon="log"
+            aria-label="日志"
+            title="日志"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="records"
+            data-icon="list"
+            aria-label="明细"
+            title="明细"
+          ></button>
+          <button
+            type="button"
+            class="rail__nav-btn"
+            data-route="devlog"
+            data-icon="file"
+            aria-label="开发日志"
+            title="开发日志"
+          ></button>
+        </nav>
+        <button
+          type="button"
+          class="rail__add"
+          data-add-task
+          data-icon="plus"
+          aria-label="添加任务（Shift+Space）"
+          aria-keyshortcuts="Shift+Space"
+          title="添加任务（Shift+Space）"
+        ></button>
+      </aside>
+
+      <main class="view-root" id="view-root"></main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div class="toast-layer" id="toast-layer" aria-live="polite" aria-atomic="true"></div>
+
+    <button
+      type="button"
+      class="version-dock"
+      id="version-dock"
+      data-version-dock
+      data-open-devlog
+      aria-label="查看开发日志"
+      title="查看开发日志"
+    >
+      <span class="version-dock__version" data-version-label>v1.0.0</span>
+      <span class="version-dock__tip" data-version-tip></span>
+    </button>
+
+    <noscript>
+      <p class="noscript-note">当前页面需要启用 JavaScript 才能记录和展示数据。</p>
+    </noscript>
+
+    <script defer src="assets/js/core/namespace.js"></script>
+    <script defer src="assets/js/core/events.js"></script>
+    <script defer src="assets/js/core/format.js"></script>
+    <script defer src="assets/js/core/worklog.js"></script>
+    <script defer src="assets/js/data/schema.js"></script>
+    <script defer src="assets/js/data/csv.js"></script>
+    <script defer src="assets/js/data/export.js"></script>
+    <script defer src="assets/js/data/devlog.js"></script>
+    <script defer src="assets/js/stats/sample-duration.js"></script>
+    <script defer src="assets/js/stats/xbk/daily-week.js"></script>
+    <script defer src="assets/js/stats/xbk/category.js"></script>
+    <script defer src="assets/js/stats/xbk/budget.js"></script>
+    <script defer src="assets/js/stats/xbk/heat.js"></script>
+    <script defer src="assets/js/stats/duration.js"></script>
+    <script defer src="assets/js/stats/daily-progress.js"></script>
+    <script defer src="assets/js/stats/task-volume.js"></script>
+    <script defer src="assets/js/stats/task-duration.js"></script>
+    <script defer src="assets/js/stats/work-goal.js"></script>
+    <script defer src="assets/js/stats/work-heat.js"></script>
+    <script defer src="assets/js/stats/task-bars.js"></script>
+    <script defer src="assets/js/data/stats-components.js"></script>
+    <script defer src="assets/js/core/store.js"></script>
+    <script defer src="assets/js/core/router.js"></script>
+    <script defer src="assets/js/ui/icons.js"></script>
+    <script defer src="assets/js/ui/keymap.js"></script>
+    <script defer src="assets/js/ui/nav.js"></script>
+    <script defer src="assets/js/ui/version-badge.js"></script>
+    <script defer src="assets/js/ui/day-session.js"></script>
+    <script defer src="assets/js/ui/day-status-bar.js"></script>
+    <script defer src="assets/js/ui/toast.js"></script>
+    <script defer src="assets/js/ui/modal.js"></script>
+    <script defer src="assets/js/ui/sync-line.js"></script>
+    <script defer src="assets/js/ui/tag-picker.js"></script>
+    <script defer src="assets/js/ui/task-picker.js"></script>
+    <script defer src="assets/js/ui/multi-filter.js"></script>
+    <script defer src="assets/js/ui/field-controls.js"></script>
+    <script defer src="assets/js/ui/date-picker.js"></script>
+    <script defer src="assets/js/ui/task-batch.js"></script>
+    <script defer src="assets/js/ui/tag-editor.js"></script>
+    <script defer src="assets/js/ui/shortcuts.js"></script>
+    <script defer src="assets/js/ui/interrupt.js"></script>
+    <script defer src="assets/js/ui/product-categories.js"></script>
+    <script defer src="assets/js/ui/product-form.js"></script>
+    <script defer src="assets/js/ui/log-viewer.js"></script>
+    <script defer src="assets/js/ui/completion-feedback.js"></script>
+    <script defer src="assets/js/ui/step-complete.js"></script>
+    <script defer src="assets/js/ui/pause-reason.js"></script>
+    <script defer src="assets/js/ui/pause-reasons-editor.js"></script>
+    <script defer src="assets/js/ui/task-actions.js"></script>
+    <script defer src="assets/js/ui/pause-window.js"></script>
+    <script defer src="assets/js/ui/status-menu.js"></script>
+    <script defer src="assets/js/ui/task-form.js"></script>
+    <script defer src="assets/js/ui/task-group.js"></script>
+    <script defer src="assets/js/vendor/xlsx.full.min.js"></script>
+    <script defer src="assets/js/ui/import.js"></script>
+    <script defer src="assets/js/views/today.js"></script>
+    <script defer src="assets/js/views/products.js"></script>
+    <script defer src="assets/js/views/tags.js"></script>
+    <script defer src="assets/js/views/calendar.js"></script>
+    <script defer src="assets/js/views/logs.js"></script>
+    <script defer src="assets/js/views/stats.js"></script>
+    <script defer src="assets/js/views/records.js"></script>
+    <script defer src="assets/js/views/devlog.js"></script>
+    <script defer src="assets/js/ui/settings-window.js"></script>
+    <script defer src="assets/js/app.js"></script>
+  </body>
+</html>

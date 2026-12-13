@@ -1,0 +1,67 @@
+/* ==========================================================================
+   00-tokens.css
+   主题无关的设计令牌：圆角、缓动、字体、间距、字号、层级。
+   本文件不出现任何颜色。
+   ========================================================================== */
+
+:root {
+  /* 圆角 */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* 缓动 */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 动效时长：统一在 200–500ms 区间 */
+  --dur-1: 200ms;
+  --dur-2: 320ms;
+  --dur-3: 480ms;
+
+  /* 字体 */
+  --font-main: 'Microsoft YaHei', '微软雅黑', system-ui, -apple-system, sans-serif;
+  --font-hand: 'KaiTi', '楷体', 'STKaiti', '华文楷体', serif;
+  --font-mono: 'Consolas', 'Microsoft YaHei', monospace;
+
+  /* 间距 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* 字号 */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 22px;
+  --text-2xl: 30px;
+  --text-3xl: 44px;
+
+  /* 行高 */
+  --leading-tight: 1.15;
+  --leading-snug: 1.45;
+  --leading-normal: 1.7;
+
+  /* 布局 */
+  --rail-w: 78px;
+  --content-max: 1280px;
+  --page-pad: clamp(20px, 4vw, 48px);
+
+  /* 点击热区 */
+  --tap: 40px;
+
+  /* 层级 */
+  --z-base: 1;
+  --z-line: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+}

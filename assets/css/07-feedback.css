@@ -1,0 +1,252 @@
+/* ==========================================================================
+   07-feedback.css
+   工作流完成反馈组件。默认 halo，可通过 data-variant 切换 banner / minimal。
+   ========================================================================== */
+
+.completion-feedback {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  display: grid;
+  padding: var(--s-5);
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  place-items: center;
+  transition: opacity var(--dur-2) var(--ease-soft);
+}
+
+.completion-feedback.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.completion-feedback.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.completion-feedback__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 460px);
+  padding: clamp(30px, 5vw, 52px);
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+  transform: translateY(10px) scale(0.98);
+  transition: transform var(--dur-3) var(--ease-snap);
+}
+
+.completion-feedback.is-open .completion-feedback__card {
+  transform: translateY(0) scale(1);
+}
+
+.completion-feedback__mark {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  margin-bottom: var(--s-4);
+  color: var(--accent-ink);
+  place-items: center;
+}
+
+.completion-feedback__mark .icon {
+  width: 40px;
+  height: 40px;
+}
+
+.completion-feedback__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent-soft);
+  animation: feedback-pulse 1.8s var(--ease-soft) infinite;
+}
+
+.completion-feedback__ring--2 {
+  inset: 12px;
+  animation-delay: 0.35s;
+}
+
+.completion-feedback__eyebrow {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+}
+
+.completion-feedback__title {
+  margin-top: 8px;
+  color: var(--accent-ink);
+  font-family: var(--font-hand);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.completion-feedback__subtitle {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+}
+
+.completion-feedback__task {
+  max-width: 100%;
+  margin-top: var(--s-4);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.completion-feedback__stats {
+  display: flex;
+  gap: var(--s-5);
+  margin-top: var(--s-4);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.completion-feedback__stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.completion-feedback__stats strong {
+  color: var(--accent-ink);
+  font-family: var(--font-hand);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.completion-feedback__card .button {
+  margin-top: var(--s-5);
+}
+
+/* 顶部横幅：适合不遮挡内容的轻量反馈 */
+.completion-feedback[data-variant="banner"] {
+  align-items: start;
+  padding-top: 32px;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 720px);
+  padding: 18px 28px;
+  border-radius: var(--r-lg);
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 8px 0 0;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__mark .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__ring {
+  display: none;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__eyebrow,
+.completion-feedback[data-variant="banner"] .completion-feedback__subtitle,
+.completion-feedback[data-variant="banner"] .completion-feedback__stats {
+  display: none;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__title {
+  margin: 0;
+  font-size: 26px;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__task {
+  flex-basis: 100%;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.completion-feedback[data-variant="banner"] .completion-feedback__card .button {
+  margin: 0 0 0 auto;
+}
+
+/* 右下角轻提示：最克制 */
+.completion-feedback[data-variant="minimal"] {
+  align-items: end;
+  justify-items: end;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__card {
+  align-items: flex-start;
+  width: min(100%, 300px);
+  padding: 18px 20px;
+  text-align: left;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__mark {
+  display: none;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__eyebrow,
+.completion-feedback[data-variant="minimal"] .completion-feedback__stats {
+  display: none;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__title {
+  font-size: 28px;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__subtitle {
+  margin-top: 2px;
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__task {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+}
+
+.completion-feedback[data-variant="minimal"] .completion-feedback__card .button {
+  margin-top: 12px;
+}
+
+@keyframes feedback-pulse {
+  0% {
+    box-shadow: 0 0 0 1px var(--accent-soft);
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  55% {
+    box-shadow: 0 0 0 12px transparent;
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 0 1px var(--accent-soft);
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .completion-feedback__ring {
+    animation: none;
+  }
+
+  .completion-feedback,
+  .completion-feedback__card {
+    transition: none;
+  }
+}

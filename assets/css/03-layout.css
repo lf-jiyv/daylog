@@ -1,0 +1,229 @@
+/* ==========================================================================
+   03-layout.css
+   壳层、左侧图标导航、页面栅格。
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  z-index: var(--z-base);
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.view-root {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 左侧悬浮图标导航：无边框，靠半透明底与阴影分层 */
+.rail {
+  position: fixed;
+  top: 50%;
+  left: 18px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 58px;
+  padding: 10px 8px;
+  border-radius: var(--r-xl);
+  background: var(--surface-opaque);
+  box-shadow: var(--shadow-3);
+  transform: translateY(-50%);
+}
+
+.rail__brand {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1;
+  place-items: center;
+}
+
+.rail__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rail__nav-btn,
+.rail__add {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  place-items: center;
+  transition: color var(--dur-1) var(--ease-soft),
+    background-color var(--dur-1) var(--ease-soft), transform var(--dur-1) var(--ease-snap);
+}
+
+.rail__nav-btn:hover,
+.rail__add:hover {
+  color: var(--ink);
+  background: var(--surface-3);
+}
+
+.rail__nav-btn:active,
+.rail__add:active {
+  transform: scale(0.95);
+}
+
+.rail__nav-btn[aria-current='page'] {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+/* 设置页可关闭侧边栏 tab；作者样式的 display:grid 会盖过 UA 的 [hidden]，需显式隐藏。 */
+.rail__nav-btn[hidden] {
+  display: none;
+}
+
+.rail__add {
+  margin-top: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.rail__add:hover {
+  background: var(--accent-faint);
+  color: var(--accent-ink);
+}
+
+/* 页面内容：给左侧导航留出固定空间 */
+.view {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--content-max));
+  height: 100vh;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) var(--page-pad) var(--s-5)
+    calc(76px + var(--s-5));
+  overflow: hidden;
+}
+
+.view__head {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.view__body {
+  flex: 1;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.view__body--fixed {
+  overflow: hidden;
+}
+
+.view__eyebrow {
+  margin-bottom: 6px;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+}
+
+.view__title {
+  color: var(--accent-ink);
+  font-family: var(--font-hand);
+  font-size: clamp(34px, 4.4vw, 46px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.view__sub {
+  margin-top: var(--s-2);
+  color: var(--ink-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.view__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+@media (max-width: 760px) {
+  .rail {
+    top: auto;
+    bottom: 14px;
+    left: 50%;
+    flex-direction: row;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    padding: 7px 8px;
+    transform: translateX(-50%);
+  }
+
+  .rail__brand {
+    display: none;
+  }
+
+  .rail__nav {
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .rail__add {
+    margin-top: 0;
+    margin-left: 4px;
+  }
+
+  .view {
+    height: 100vh;
+    padding: var(--s-5) var(--s-4) 96px;
+  }
+
+  .view__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .view__title {
+    font-size: 36px;
+  }
+}
+
+.rail__brand--button {
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-soft),
+    color var(--dur-1) var(--ease-soft), transform var(--dur-1) var(--ease-snap);
+}
+
+.rail__brand--button:hover {
+  background: var(--accent-faint);
+}
+
+.rail__brand--button:active {
+  transform: scale(0.95);
+}
+
+.rail__brand--button[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.rail__brand--button .icon {
+  width: 20px;
+  height: 20px;
+}
